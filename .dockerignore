@@ -1,0 +1,16 @@
+# Secretos: llegan por env_file, nunca dentro de la imagen
+.env
+
+# Entornos, cachés y control de versiones
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.ipynb_checkpoints/
+
+# Datos que se montan como volumen o se generan
+chroma_db/
+results/
+docs/trazas/
+screenshots/

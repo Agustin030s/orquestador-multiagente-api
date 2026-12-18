@@ -1,0 +1,89 @@
+# Stack completo:  docker compose up -d --build
+# Con worker aparte: docker compose --profile worker up -d --build
+# Ver README, sección "Cómo levantar todo".
+name: orquestador-api
+
+services:
+  redis:
+    # Redis 8 trae RedisJSON y RediSearch (Query Engine) en el núcleo: los necesita
+    # el checkpointer de LangGraph (AsyncRedisSaver). Alternativa con Redis 7:
+    # image: redis/redis-stack-server:latest
+    image: redis:8
+    # appendonly: Redis escribe cada operación a disco. Si el contenedor se reinicia,
+    # la cola, los jobs y los checkpoints (incluido un job pausado por HITL) sobreviven.
+    command: ["redis-server", "--appendonly", "yes"]
+    # Puerto en tu PC: solo lo usa el modo sin Docker (uvicorn local). Si ya tenés otro Redis
+    # en el 6379, poné REDIS_HOST_PORT=6380 en el .env (y REDIS_URL=redis://localhost:6380/0).
+    # Dentro de Docker la API siempre usa redis:6379.
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  phoenix:
+    # Arize Phoenix: UI en http://localhost:6006 y colector OTLP (HTTP en 6006, gRPC en 4317).
+    image: arizephoenix/phoenix:latest
+    ports:
+      - "6006:6006"
+      - "4317:4317"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data   # las trazas persisten en el volumen
+      # Desde arize-phoenix 21 la imagen arranca CON login, y el colector rechaza (401) las
+      # trazas sin API key. Para este entorno local de curso se desactiva. En un despliegue
+      # real: dejarlo activo, crear una API key en Settings y pasarla como PHOENIX_API_KEY.
+      PHOENIX_ENABLE_AUTH: "false"
+    volumes:
+      - phoenix-data:/mnt/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: orquestador-api:latest
+    env_file: .env
+    environment:
+      # Dentro de la red de compose, los servicios se llaman por su nombre (no localhost).
+      REDIS_URL: redis://redis:6379/0
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    ports:
+      - "8000:8000"
+    volumes:
+      # La base vectorial ya indexada (no se reindexa): se monta, no se copia a la imagen.
+      - ./chroma_db:/app/chroma_db
+    depends_on:
+      redis:
+        condition: service_healthy
+      phoenix:
+        condition: service_started
+    restart: unless-stopped
+
+  worker:
+    # Opcional: workers en un proceso aparte (misma imagen, otro comando). Escala
+    # independiente de la API: docker compose --profile worker up -d --scale worker=3
+    build: .                       # misma imagen que la API (la 2.ª vez sale toda de la caché)
+    image: orquestador-api:latest
+    profiles: ["worker"]
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    volumes:
+      - ./chroma_db:/app/chroma_db
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started   # la API construye la imagen compartida
+    healthcheck:
+      disable: true   # no expone HTTP: el healthcheck de la imagen es para la API
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  phoenix-data:
