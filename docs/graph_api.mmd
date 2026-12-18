@@ -1,0 +1,38 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	estimar_costo(estimar_costo)
+	supervisor(supervisor)
+	investigador(investigador)
+	analista(analista)
+	sintetizador(sintetizador)
+	validador(validador)
+	proponer_accion(proponer_accion)
+	aprobacion_humana(aprobacion_humana)
+	ejecutar_accion(ejecutar_accion)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> estimar_costo;
+	analista --> supervisor;
+	aprobacion_humana -.-> __end__;
+	aprobacion_humana -.-> ejecutar_accion;
+	aprobacion_humana -.-> supervisor;
+	estimar_costo -.-> aprobacion_humana;
+	estimar_costo -.-> supervisor;
+	investigador --> supervisor;
+	proponer_accion -.-> __end__;
+	proponer_accion -.-> aprobacion_humana;
+	sintetizador --> supervisor;
+	supervisor -.-> analista;
+	supervisor -.-> investigador;
+	supervisor -.-> proponer_accion;
+	supervisor -.-> sintetizador;
+	supervisor -.-> validador;
+	validador --> supervisor;
+	ejecutar_accion --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

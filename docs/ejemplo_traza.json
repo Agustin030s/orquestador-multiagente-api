@@ -1,0 +1,2021 @@
+{
+  "resumen": {
+    "consulta": "¿Qué contratos tienen ajuste por inflación y cuánto costaría cada uno en 12 meses con la inflación actual? ¿Cuál conviene renegociar primero?",
+    "thread_id": "consulta-3bdf3dc3",
+    "modelos": {
+      "supervisor": "claude-sonnet-5-5",
+      "especialista": "claude-haiku-5-5"
+    },
+    "flags_demo": {},
+    "pasos_supervisor": 5,
+    "recorrido": [
+      "supervisor",
+      "investigador",
+      "supervisor",
+      "analista",
+      "supervisor",
+      "sintetizador",
+      "supervisor",
+      "validador",
+      "supervisor"
+    ],
+    "agentes": [
+      "analista",
+      "investigador",
+      "sintetizador",
+      "validador"
+    ],
+    "revisiones": {},
+    "aprobada": true,
+    "scores": {
+      "completitud": 5,
+      "grounding": 5,
+      "coherencia": 5,
+      "claridad": 5
+    },
+    "conflictos": [],
+    "advertencias": [],
+    "duracion_s": 159.6,
+    "tokens": {
+      "claude-sonnet-5-5": {
+        "input_tokens": 20258,
+        "output_tokens": 3802,
+        "total_tokens": 24060
+      },
+      "claude-haiku-5-5": {
+        "input_tokens": 124002,
+        "output_tokens": 29282,
+        "total_tokens": 153284
+      }
+    },
+    "error": null,
+    "respuesta": "# Contratos con ajuste por inflación: impacto a 12 meses y prioridad de renegociación\n\n## 1. Contratos con y sin ajuste por inflación\n\n**Con ajuste (6):**\n- CN-2026-001 (StreamVista): CPI-U, semestral, tope 3,0% [CN-2026-001 §5].\n- CN-2026-002 (CineNova): IPC INDEC, trimestral, **sin tope** [CN-2026-002 §5].\n- CN-2026-003 (PantallaSur): IPC INDEC, mensual, tope 2,0% por ajuste [CN-2026-003 §5].\n- CN-2026-006 (Faro Media): CPI-U, anual, tope 4,0% [CN-2026-006 §5].\n- CN-2026-008 (Kairos Play): el §5 remite al Anexo I, que prevé CPI-U trimestral desde el cuarto mes, tope 1,5% [CN-2026-008 §5, Anexo I].\n- CN-2026-009 (Atlas Streaming): IPC INDEC, semestral, tope 10,0% [CN-2026-009 §5].\n\n**Sin ajuste (4):** precio fijo o sin mecanismo de actualización.\n- CN-2026-004 [CN-2026-004 §5]\n- CN-2026-005 [CN-2026-005 §5]\n- CN-2026-007 [CN-2026-007 §5]\n- CN-2026-010 [CN-2026-010 §5]\n\n## 2. Costo proyectado a 12 meses (moneda original, sin convertir)\n\n| Contrato | Costo 12 m con ajuste | Costo adicional por el ajuste | Incremento | Fuentes |\n|---|---|---|---|---|\n| CN-2026-003 | ARS 1,255,371,598.55 | ARS 132,171,598.55 | 11.77% | [CN-2026-003 §4, §5] |\n| CN-2026-002 | ARS 1,008,509,609.3 | ARS 96,509,609.3 | 10.58% | [CN-2026-002 §4, §5] |\n| CN-2026-009 | ARS 1,102,500,000.0 | ARS 52,500,000.0 | 5.0% | [CN-2026-009 §4, §5] |\n| CN-2026-008 | USD 577,329.43 | USD 10,329.43 | 1.82% | [CN-2026-008 §4, §5, Anexo I] |\n| CN-2026-001 | USD 728,726.86 | USD 8,726.86 | 1.21% | [CN-2026-001 §4, §5] |\n| CN-2026-006 | USD 540,000.0 | USD 0.0 | 0.0% | [CN-2026-006 §4, §5] |\n\nNotas por contrato:\n- **CN-2026-003:** el tope del 2,0% se aplica en los meses 2 a 12 [CN-2026-003 §5].\n- **CN-2026-002:** ajustes de 6.7463% en los meses 4, 7 y 10 [CN-2026-002 §5].\n- **CN-2026-009:** el tope del 10,0% se aplica en el mes 7 [CN-2026-009 §5].\n- **CN-2026-008:** ajustes de 1.2048% en los meses 4, 7 y 10 [CN-2026-008 Anexo I].\n- **CN-2026-001:** ajuste de 2.4241% en el mes 7 [CN-2026-001 §5].\n- **CN-2026-006:** al ser anual, no se aplica ningún ajuste dentro de los 12 meses [CN-2026-006 §5].\n\n**Supuestos:**\n- Los suscriptores son iguales al mínimo garantizado de cada contrato [CN-2026-001 §4; CN-2026-002 §4; CN-2026-003 §4; CN-2026-006 §4; CN-2026-008 §4; CN-2026-009 §4].\n- La inflación mensual es constante durante los 12 meses.\n- Contratos en ARS: IPC 2.2% mensual [fuente: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf, octubre de 2026].\n- Contratos en USD: CPI 0.4% mensual [fuente: https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89, October 2026]. Es una fuente secundaria, por lo que estos resultados tienen menor respaldo.\n- Se aplican los topes de cada contrato. Los importes en ARS y USD no se convirtieron ni se suman entre sí.\n\n## 3. Ranking de renegociación\n\nEl criterio es mayor incremento % primero, luego contratos sin tope, luego diferencia absoluta.\n\n1. **CN-2026-003** [CN-2026-003 §5]\n2. **CN-2026-002** [CN-2026-002 §5]\n3. **CN-2026-009** [CN-2026-009 §5]\n4. **CN-2026-008** [CN-2026-008 §5, Anexo I]\n5. **CN-2026-001** [CN-2026-001 §5]\n6. **CN-2026-006** [CN-2026-006 §5]\n\n**Recomendación: renegociar primero CN-2026-003 (PantallaSur).** Tiene el mayor incremento proyectado (11.77%) y el mayor costo adicional en ARS (132,171,598.55) [CN-2026-003 §4, §5]. Su ajuste mensual alcanza el tope de 2,0% en los meses 2 a 12 [CN-2026-003 §5].\n\nCN-2026-002 (CineNova) queda segundo, con 10.58% de incremento. Su ajuste trimestral no tiene tope [CN-2026-002 §5], por lo que conviene seguirlo de cerca."
+  },
+  "eventos": [
+    {
+      "nodo": "supervisor",
+      "segundos": 3.3,
+      "aportes": [
+        {
+          "agent": "supervisor",
+          "step": 1,
+          "summary": "-> investigador: Es el primer paso y no hay hallazgos ni dato de inflación; hay que investigar antes de calcular costos a 12 meses y priorizar la renegociación.",
+          "data": {
+            "next_agent": "investigador",
+            "instruccion": "Buscá en TODOS los contratos de ConectaNet las cláusulas de ajuste por inflación/indexación y citá el texto textual de cada una, indicando contrato, proveedor, moneda, índice (IPC o CPI), frecuencia de ajuste, tope/piso y monto base si figuran. Indicá también qué contratos NO tienen ajuste. Además, obtené el dato de inflación vigente (IPC para ARS y CPI para USD) con su fecha.",
+            "propuesta_llm": {
+              "next_agent": "investigador",
+              "instruction": "Buscá en TODOS los contratos de ConectaNet las cláusulas de ajuste por inflación/indexación y citá el texto textual de cada una, indicando contrato, proveedor, moneda, índice (IPC o CPI), frecuencia de ajuste, tope/piso y monto base si figuran. Indicá también qué contratos NO tienen ajuste. Además, obtené el dato de inflación vigente (IPC para ARS y CPI para USD) con su fecha.",
+              "reasoning": "Es el primer paso y no hay hallazgos ni dato de inflación; hay que investigar antes de calcular costos a 12 meses y priorizar la renegociación."
+            },
+            "guardrails": []
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:14:26+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "investigador",
+      "segundos": 59.4,
+      "aportes": [
+        {
+          "agent": "investigador",
+          "step": 1,
+          "summary": "23 hallazgos verificados (CN-2026-001, CN-2026-002, CN-2026-003, CN-2026-004, CN-2026-005, CN-2026-006, CN-2026-007, CN-2026-008, CN-2026-009, CN-2026-010). Se encontraron cláusulas de ajuste en 6 contratos (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I). Los contratos CN-2026-004, 005, 007 y 010 no tienen ajuste. Se incluyen también los montos base de precio (§4) de los 10 contratos.",
+          "data": {
+            "herramientas": [
+              {
+                "nombre": "buscar_clausulas",
+                "args": {
+                  "consulta": "ajuste de precio por inflación, indexación, IPC o CPI",
+                  "k": 10
+                },
+                "ok": true
+              },
+              {
+                "nombre": "buscar_indice_inflacion",
+                "args": {
+                  "indice": "IPC"
+                },
+                "ok": true
+              },
+              {
+                "nombre": "buscar_indice_inflacion",
+                "args": {
+                  "indice": "CPI"
+                },
+                "ok": true
+              },
+              {
+                "nombre": "buscar_clausulas",
+                "args": {
+                  "consulta": "precio por suscriptor ajuste actualización mecanismo",
+                  "k": 10,
+                  "proveedor": "Lumen+"
+                },
+                "ok": true
+              },
+              {
+                "nombre": "obtener_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-008"
+                },
+                "ok": true
+              },
+              {
+                "nombre": "buscar_clausulas",
+                "args": {
+                  "consulta": "precio por suscriptor activo por mes con mínimo garantizado de suscriptores",
+                  "k": 10
+                },
+                "ok": true
+              }
+            ],
+            "contratos": [
+              "CN-2026-001",
+              "CN-2026-002",
+              "CN-2026-003",
+              "CN-2026-004",
+              "CN-2026-005",
+              "CN-2026-006",
+              "CN-2026-007",
+              "CN-2026-008",
+              "CN-2026-009",
+              "CN-2026-010"
+            ],
+            "descartados": [],
+            "sin_resultados": false,
+            "pasos_react": 4,
+            "limite_alcanzado": false,
+            "demo_busqueda_incompleta": false,
+            "error_extraccion": null,
+            "proveedores_validos": null
+          },
+          "sources": [
+            "CN-2026-001 §4",
+            "CN-2026-001 §5",
+            "CN-2026-002 §4",
+            "CN-2026-002 §5",
+            "CN-2026-003 §4",
+            "CN-2026-003 §5",
+            "CN-2026-004 §4",
+            "CN-2026-004 §5",
+            "CN-2026-005 §4",
+            "CN-2026-005 §5",
+            "CN-2026-006 §4",
+            "CN-2026-006 §5",
+            "CN-2026-007 §4",
+            "CN-2026-007 §5",
+            "CN-2026-008 Anexo I",
+            "CN-2026-008 §4",
+            "CN-2026-008 §5",
+            "CN-2026-009 §4",
+            "CN-2026-009 §5",
+            "CN-2026-010 §4",
+            "CN-2026-010 §5",
+            "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+            "https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89"
+          ],
+          "timestamp": "2026-12-18T14:15:22+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "supervisor",
+      "segundos": 63.0,
+      "aportes": [
+        {
+          "agent": "supervisor",
+          "step": 2,
+          "summary": "-> analista: Hay hallazgos con cita de los 10 contratos y dato de inflación con fecha para IPC y CPI, así que la investigación alcanza. Falta calcular el costo a 12 meses y el ranking de renegociación, que es trabajo del analista.",
+          "data": {
+            "next_agent": "analista",
+            "instruccion": "Para cada uno de los 6 contratos con ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 con su Anexo I), primero verificá la completitud de datos con validar_datos_contrato. Luego calculá el costo proyectado a 12 meses con el ajuste según la cláusula de cada contrato (índice, frecuencia, topes), usando la inflación de SU índice tomada de los hallazgos. Declarí los supuestos, calculá el incremento absoluto y porcentual frente al monto base, y armá un ranking de los contratos por impacto para recomendar cuál conviene renegociar primero. Si falta algún dato, reportalo como faltante en lugar de inventarlo.",
+            "propuesta_llm": {
+              "next_agent": "analista",
+              "instruction": "Para cada uno de los 6 contratos con ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 con su Anexo I), primero verificá la completitud de datos con validar_datos_contrato. Luego calculá el costo proyectado a 12 meses con el ajuste según la cláusula de cada contrato (índice, frecuencia, topes), usando la inflación de SU índice tomada de los hallazgos. Declarí los supuestos, calculá el incremento absoluto y porcentual frente al monto base, y armá un ranking de los contratos por impacto para recomendar cuál conviene renegociar primero. Si falta algún dato, reportalo como faltante en lugar de inventarlo.",
+              "reasoning": "Hay hallazgos con cita de los 10 contratos y dato de inflación con fecha para IPC y CPI, así que la investigación alcanza. Falta calcular el costo a 12 meses y el ranking de renegociación, que es trabajo del analista."
+            },
+            "guardrails": []
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:15:26+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "analista",
+      "segundos": 127.7,
+      "aportes": [
+        {
+          "agent": "analista",
+          "step": 2,
+          "summary": "24 resultados calculados (CN-2026-001, CN-2026-002, CN-2026-003, CN-2026-006, CN-2026-008, CN-2026-009). Seis contratos tienen ajuste por inflación. Ranking para renegociar por impacto en 12 meses: 1) CN-2026-003 PantallaSur +11.77% (sin tope efectivo, tope 2.0% por ajuste mensual), 2) CN-2026-002 CineNova +10.58% (IPC sin tope), 3) CN-2026-009 Atlas Streaming +5.0% (tope 10%), 4) CN-2026-008 Kairos Play +1.82% (CPI, tope 1.5%), 5) CN-2026-001 StreamVista +1.21% (CPI, tope 3.0%), 6) CN-2026-006 Faro Media 0% dentro de 12 meses. Los montos están en la moneda original de cada contrato (USD o ARS) y no se convirtieron. Inflación usada: IPC 2.2% mensual (INDEC, oct 2026) para contratos IPC y CPI 0.4% mensual (fuente secundaria) para contratos CPI. Los 6 contratos tienen datos completos según validar_datos_contrato; no hay datos faltantes.",
+          "data": {
+            "herramientas": [
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-001",
+                  "proveedor": "StreamVista",
+                  "precio_por_suscriptor": 1.2,
+                  "moneda": "USD",
+                  "minimo_suscriptores": 50000,
+                  "tiene_ajuste": true,
+                  "indice": "CPI",
+                  "frecuencia_meses": 6,
+                  "tope_pct": 3.0
+                },
+                "ok": true
+              },
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-002",
+                  "proveedor": "CineNova",
+                  "precio_por_suscriptor": 950,
+                  "moneda": "ARS",
+                  "minimo_suscriptores": 80000,
+                  "tiene_ajuste": true,
+                  "indice": "IPC",
+                  "frecuencia_meses": 3
+                },
+                "ok": true
+              },
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-003",
+                  "proveedor": "PantallaSur",
+                  "precio_por_suscriptor": 780,
+                  "moneda": "ARS",
+                  "minimo_suscriptores": 120000,
+                  "tiene_ajuste": true,
+                  "indice": "IPC",
+                  "frecuencia_meses": 1,
+                  "tope_pct": 2.0
+                },
+                "ok": true
+              },
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-006",
+                  "proveedor": "Faro Media",
+                  "precio_por_suscriptor": 1.5,
+                  "moneda": "USD",
+                  "minimo_suscriptores": 30000,
+                  "tiene_ajuste": true,
+                  "indice": "CPI",
+                  "frecuencia_meses": 12,
+                  "tope_pct": 4.0
+                },
+                "ok": true
+              },
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-008",
+                  "proveedor": "Kairos Play",
+                  "precio_por_suscriptor": 1.05,
+                  "moneda": "USD",
+                  "minimo_suscriptores": 45000,
+                  "tiene_ajuste": true,
+                  "indice": "CPI",
+                  "frecuencia_meses": 3,
+                  "tope_pct": 1.5
+                },
+                "ok": true
+              },
+              {
+                "nombre": "validar_datos_contrato",
+                "args": {
+                  "contrato_id": "CN-2026-009",
+                  "proveedor": "Atlas Streaming",
+                  "precio_por_suscriptor": 1250,
+                  "moneda": "ARS",
+                  "minimo_suscriptores": 70000,
+                  "tiene_ajuste": true,
+                  "indice": "IPC",
+                  "frecuencia_meses": 6,
+                  "tope_pct": 10.0
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 1.2,
+                  "suscriptores": 50000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 0.4,
+                    "frecuencia_meses": 6,
+                    "tope_pct": 3.0
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 950,
+                  "suscriptores": 80000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 2.2,
+                    "frecuencia_meses": 3,
+                    "tope_pct": null
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 780,
+                  "suscriptores": 120000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 2.2,
+                    "frecuencia_meses": 1,
+                    "tope_pct": 2.0
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 1.5,
+                  "suscriptores": 30000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 0.4,
+                    "frecuencia_meses": 12,
+                    "tope_pct": 4.0
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 1.05,
+                  "suscriptores": 45000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 0.4,
+                    "frecuencia_meses": 3,
+                    "tope_pct": 1.5
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "proyectar_costo",
+                "args": {
+                  "precio": 1250,
+                  "suscriptores": 70000,
+                  "meses": 12,
+                  "ajuste": {
+                    "inflacion_mensual": 2.2,
+                    "frecuencia_meses": 6,
+                    "tope_pct": 10.0
+                  }
+                },
+                "ok": true
+              },
+              {
+                "nombre": "comparar_contratos",
+                "args": {
+                  "resultados": [
+                    {
+                      "contrato_id": "CN-2026-001",
+                      "proveedor": "StreamVista",
+                      "moneda": "USD",
+                      "costo_sin_ajuste": 720000.0,
+                      "costo_proyectado": 728726.86,
+                      "tiene_tope": true
+                    },
+                    {
+                      "contrato_id": "CN-2026-002",
+                      "proveedor": "CineNova",
+                      "moneda": "ARS",
+                      "costo_sin_ajuste": 912000000.0,
+                      "costo_proyectado": 1008509609.3,
+                      "tiene_tope": false
+                    },
+                    {
+                      "contrato_id": "CN-2026-003",
+                      "proveedor": "PantallaSur",
+                      "moneda": "ARS",
+                      "costo_sin_ajuste": 1123200000.0,
+                      "costo_proyectado": 1255371598.55,
+                      "tiene_tope": true
+                    },
+                    {
+                      "contrato_id": "CN-2026-006",
+                      "proveedor": "Faro Media",
+                      "moneda": "USD",
+                      "costo_sin_ajuste": 540000.0,
+                      "costo_proyectado": 540000.0,
+                      "tiene_tope": true
+                    },
+                    {
+                      "contrato_id": "CN-2026-008",
+                      "proveedor": "Kairos Play",
+                      "moneda": "USD",
+                      "costo_sin_ajuste": 567000.0,
+                      "costo_proyectado": 577329.43,
+                      "tiene_tope": true
+                    },
+                    {
+                      "contrato_id": "CN-2026-009",
+                      "proveedor": "Atlas Streaming",
+                      "moneda": "ARS",
+                      "costo_sin_ajuste": 1050000000.0,
+                      "costo_proyectado": 1102500000.0,
+                      "tiene_tope": true
+                    }
+                  ]
+                },
+                "ok": true
+              }
+            ],
+            "datos_faltantes": [],
+            "inflacion_incoherente": [],
+            "descartados": [],
+            "pasos_react": 4,
+            "limite_alcanzado": false,
+            "error_extraccion": null
+          },
+          "sources": [
+            "CN-2026-001 §4",
+            "CN-2026-001 §5",
+            "CN-2026-002 §4",
+            "CN-2026-002 §5",
+            "CN-2026-003 §4",
+            "CN-2026-003 §5",
+            "CN-2026-006 §4",
+            "CN-2026-006 §5",
+            "CN-2026-008 Anexo I",
+            "CN-2026-008 §4",
+            "CN-2026-008 §5",
+            "CN-2026-009 §4",
+            "CN-2026-009 §5",
+            "CPI 0.4% oct 2026 (fuente secundaria)",
+            "IPC 2.2% oct 2026 (INDEC)",
+            "comparar_contratos"
+          ],
+          "timestamp": "2026-12-18T14:16:31+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "supervisor",
+      "segundos": 132.3,
+      "aportes": [
+        {
+          "agent": "supervisor",
+          "step": 3,
+          "summary": "-> sintetizador: Hay hallazgos con cita de todos los contratos relevantes, el analista calculó los 6 contratos con ajuste y no quedan datos faltantes, así que corresponde redactar la respuesta final antes de validarla.",
+          "data": {
+            "next_agent": "sintetizador",
+            "instruccion": "Redactá la respuesta final con las tres partes de la pregunta. (1) Indicá qué contratos tienen ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I) y cuáles no (004, 005, 007 y 010). (2) Para cada contrato con ajuste, informá el costo/impacto proyectado a 12 meses con los resultados del analista, en la moneda original de cada contrato sin convertir. Declará los supuestos: IPC 2.2% mensual (INDEC, oct 2026) para contratos en ARS y CPI 0.4% mensual (fuente secundaria) para contratos en USD, y los topes aplicables. (3) Presentá el ranking de renegociación: 1) CN-2026-003, 2) CN-2026-002, 3) CN-2026-009, 4) CN-2026-008, 5) CN-2026-001, 6) CN-2026-006, y recomendá cuál renegociar primero con su justificación. Citá las fuentes por contrato y sección (ej. CN-2026-003 §5) y las fuentes de inflación. No agregues números que no estén en los resultados del analista.",
+            "propuesta_llm": {
+              "next_agent": "sintetizador",
+              "instruction": "Redactá la respuesta final con las tres partes de la pregunta. (1) Indicá qué contratos tienen ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I) y cuáles no (004, 005, 007 y 010). (2) Para cada contrato con ajuste, informá el costo/impacto proyectado a 12 meses con los resultados del analista, en la moneda original de cada contrato sin convertir. Declará los supuestos: IPC 2.2% mensual (INDEC, oct 2026) para contratos en ARS y CPI 0.4% mensual (fuente secundaria) para contratos en USD, y los topes aplicables. (3) Presentá el ranking de renegociación: 1) CN-2026-003, 2) CN-2026-002, 3) CN-2026-009, 4) CN-2026-008, 5) CN-2026-001, 6) CN-2026-006, y recomendá cuál renegociar primero con su justificación. Citá las fuentes por contrato y sección (ej. CN-2026-003 §5) y las fuentes de inflación. No agregues números que no estén en los resultados del analista.",
+              "reasoning": "Hay hallazgos con cita de todos los contratos relevantes, el analista calculó los 6 contratos con ajuste y no quedan datos faltantes, así que corresponde redactar la respuesta final antes de validarla."
+            },
+            "guardrails": []
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:16:35+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "sintetizador",
+      "segundos": 149.7,
+      "aportes": [
+        {
+          "agent": "sintetizador",
+          "step": 3,
+          "summary": "Respuesta redactada (3628 caracteres, 34 citas)",
+          "data": {
+            "citas": [
+              "CN-2026-001 §4, §5",
+              "CN-2026-001 §4; CN-2026-002 §4; CN-2026-003 §4; CN-2026-006 §4; CN-2026-008 §4; CN-2026-009 §4",
+              "CN-2026-001 §5",
+              "CN-2026-002 §4, §5",
+              "CN-2026-002 §5",
+              "CN-2026-003 §4, §5",
+              "CN-2026-003 §5",
+              "CN-2026-004 §5",
+              "CN-2026-005 §5",
+              "CN-2026-006 §4, §5",
+              "CN-2026-006 §5",
+              "CN-2026-007 §5",
+              "CN-2026-008 Anexo I",
+              "CN-2026-008 §4, §5, Anexo I",
+              "CN-2026-008 §5, Anexo I",
+              "CN-2026-009 §4, §5",
+              "CN-2026-009 §5",
+              "CN-2026-010 §5",
+              "fuente: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf, octubre de 2026",
+              "fuente: https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89, October 2026"
+            ],
+            "demo_citas_omitidas": false
+          },
+          "sources": [
+            "CN-2026-001 §4, §5",
+            "CN-2026-001 §4; CN-2026-002 §4; CN-2026-003 §4; CN-2026-006 §4; CN-2026-008 §4; CN-2026-009 §4",
+            "CN-2026-001 §5",
+            "CN-2026-002 §4, §5",
+            "CN-2026-002 §5",
+            "CN-2026-003 §4, §5",
+            "CN-2026-003 §5",
+            "CN-2026-004 §5",
+            "CN-2026-005 §5",
+            "CN-2026-006 §4, §5",
+            "CN-2026-006 §5",
+            "CN-2026-007 §5",
+            "CN-2026-008 Anexo I",
+            "CN-2026-008 §4, §5, Anexo I",
+            "CN-2026-008 §5, Anexo I",
+            "CN-2026-009 §4, §5",
+            "CN-2026-009 §5",
+            "CN-2026-010 §5",
+            "fuente: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf, octubre de 2026",
+            "fuente: https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89, October 2026"
+          ],
+          "timestamp": "2026-12-18T14:16:53+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "supervisor",
+      "segundos": 149.7,
+      "aportes": [
+        {
+          "agent": "supervisor",
+          "step": 4,
+          "summary": "-> validador: Hay una respuesta nueva sin validar: siempre se valida antes de terminar.",
+          "data": {
+            "next_agent": "validador",
+            "instruccion": "Validá la respuesta actual.",
+            "propuesta_llm": null,
+            "guardrails": [
+              "decisión determinista (validar_antes_de_terminar)"
+            ]
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:16:53+00:00"
+        }
+      ]
+    },
+    {
+      "nodo": "validador",
+      "segundos": 159.6,
+      "aportes": [
+        {
+          "agent": "validador",
+          "step": 4,
+          "summary": "APROBADA | juez: {'completitud': 5, 'grounding': 5, 'coherencia': 5, 'claridad': 5}",
+          "data": {
+            "reglas_deterministas": [],
+            "juez": {
+              "completitud": 5,
+              "grounding": 5,
+              "coherencia": 5,
+              "claridad": 5,
+              "issues": [],
+              "agent_to_refine": "ninguno",
+              "feedback": ""
+            },
+            "umbrales": {
+              "completitud": 3,
+              "grounding": 4,
+              "coherencia": 3,
+              "claridad": 3
+            }
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:17:03+00:00"
+        }
+      ],
+      "validacion": {
+        "passed": true,
+        "scores": {
+          "completitud": 5,
+          "grounding": 5,
+          "coherencia": 5,
+          "claridad": 5
+        },
+        "issues": [],
+        "agent_to_refine": null,
+        "feedback": "",
+        "answer_id": "4c7d1cec33"
+      }
+    },
+    {
+      "nodo": "supervisor",
+      "segundos": 159.6,
+      "aportes": [
+        {
+          "agent": "supervisor",
+          "step": 5,
+          "summary": "-> FINALIZAR: La validación aprobó la respuesta actual.",
+          "data": {
+            "next_agent": "FINALIZAR",
+            "instruccion": "",
+            "propuesta_llm": null,
+            "guardrails": [
+              "decisión determinista (validacion_aprobada)"
+            ]
+          },
+          "sources": [],
+          "timestamp": "2026-12-18T14:17:03+00:00"
+        }
+      ]
+    }
+  ],
+  "estado_final": {
+    "research_findings": [
+      {
+        "contrato_id": "CN-2026-002",
+        "proveedor": "CineNova",
+        "afirmacion": "CineNova ajusta el precio trimestralmente según el IPC del INDEC, sin tope.",
+        "cita_textual": "El precio por suscriptor se ajustará con frecuencia trimestral (cada 3 meses) según la variación acumulada del Índice de Precios al Consumidor (IPC) publicado por el INDEC (IPC) en el período. El ajuste no tendrá tope.",
+        "fuente": "CN-2026-002 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "IPC",
+          "frecuencia_meses": 3,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-002",
+        "proveedor": "CineNova",
+        "afirmacion": "Precio base de CineNova: ARS 950 por suscriptor activo por mes, con mínimo de 80.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a CineNova ARS 950.00 por suscriptor activo por mes, con un mínimo garantizado de 80.000 suscriptores mensuales.",
+        "fuente": "CN-2026-002 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 950.0,
+          "moneda": "ARS",
+          "minimo_suscriptores": 80000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-003",
+        "proveedor": "PantallaSur",
+        "afirmacion": "PantallaSur ajusta el precio mensualmente según el IPC del INDEC, con tope de 2,0% por ajuste.",
+        "cita_textual": "El precio por suscriptor se ajustará con frecuencia mensual (cada 1 mes) según la variación acumulada del Índice de Precios al Consumidor (IPC) publicado por el INDEC (IPC) en el período. Cada ajuste tendrá un tope máximo del 2.0% respecto del precio vigente.",
+        "fuente": "CN-2026-003 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "IPC",
+          "frecuencia_meses": 1,
+          "tope_pct": 2.0,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-003",
+        "proveedor": "PantallaSur",
+        "afirmacion": "Precio base de PantallaSur: ARS 780 por suscriptor activo por mes, con mínimo de 120.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a PantallaSur ARS 780.00 por suscriptor activo por mes, con un mínimo garantizado de 120.000 suscriptores mensuales.",
+        "fuente": "CN-2026-003 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 780.0,
+          "moneda": "ARS",
+          "minimo_suscriptores": 120000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-009",
+        "proveedor": "Atlas Streaming",
+        "afirmacion": "Atlas Streaming ajusta el precio semestralmente según el IPC del INDEC, con tope de 10,0% por ajuste.",
+        "cita_textual": "El precio por suscriptor se ajustará con frecuencia semestral (cada 6 meses) según la variación acumulada del Índice de Precios al Consumidor (IPC) publicado por el INDEC (IPC) en el período. Cada ajuste tendrá un tope máximo del 10.0% respecto del precio vigente.",
+        "fuente": "CN-2026-009 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "IPC",
+          "frecuencia_meses": 6,
+          "tope_pct": 10.0,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-009",
+        "proveedor": "Atlas Streaming",
+        "afirmacion": "Precio base de Atlas Streaming: ARS 1250 por suscriptor activo por mes, con mínimo de 70.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Atlas Streaming ARS 1250.00 por suscriptor activo por mes, con un mínimo garantizado de 70.000 suscriptores mensuales.",
+        "fuente": "CN-2026-009 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 1250.0,
+          "moneda": "ARS",
+          "minimo_suscriptores": 70000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-001",
+        "proveedor": "StreamVista",
+        "afirmacion": "StreamVista ajusta el precio semestralmente según el CPI-U de EE.UU., con tope de 3,0% por ajuste.",
+        "cita_textual": "El precio por suscriptor se ajustará con frecuencia semestral (cada 6 meses) según la variación acumulada del Consumer Price Index (CPI-U) publicado por el U.S. Bureau of Labor Statistics (CPI) en el período. Cada ajuste tendrá un tope máximo del 3.0% respecto del precio vigente.",
+        "fuente": "CN-2026-001 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "CPI",
+          "frecuencia_meses": 6,
+          "tope_pct": 3.0,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-001",
+        "proveedor": "StreamVista",
+        "afirmacion": "Precio base de StreamVista: USD 1,20 por suscriptor activo por mes, con mínimo de 50.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a StreamVista USD 1.20 por suscriptor activo por mes, con un mínimo garantizado de 50.000 suscriptores mensuales.",
+        "fuente": "CN-2026-001 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 1.2,
+          "moneda": "USD",
+          "minimo_suscriptores": 50000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-006",
+        "proveedor": "Faro Media",
+        "afirmacion": "Faro Media ajusta el precio anualmente según el CPI-U de EE.UU., con tope de 4,0% por ajuste.",
+        "cita_textual": "El precio por suscriptor se ajustará con frecuencia anual (cada 12 meses) según la variación acumulada del Consumer Price Index (CPI-U) publicado por el U.S. Bureau of Labor Statistics (CPI) en el período. Cada ajuste tendrá un tope máximo del 4.0% respecto del precio vigente.",
+        "fuente": "CN-2026-006 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "CPI",
+          "frecuencia_meses": 12,
+          "tope_pct": 4.0,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-006",
+        "proveedor": "Faro Media",
+        "afirmacion": "Precio base de Faro Media: USD 1,50 por suscriptor activo por mes, con mínimo de 30.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Faro Media USD 1.50 por suscriptor activo por mes, con un mínimo garantizado de 30.000 suscriptores mensuales.",
+        "fuente": "CN-2026-006 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 1.5,
+          "moneda": "USD",
+          "minimo_suscriptores": 30000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-008",
+        "proveedor": "Kairos Play",
+        "afirmacion": "El precio de Kairos Play puede actualizarse solo según el mecanismo del Anexo I.",
+        "cita_textual": "El precio por suscriptor podrá actualizarse únicamente conforme al mecanismo detallado en el Anexo I de este contrato, que forma parte integrante del mismo.",
+        "fuente": "CN-2026-008 §5",
+        "confianza": 0.9,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-008",
+        "proveedor": "Kairos Play",
+        "afirmacion": "El Anexo I de Kairos Play establece un ajuste trimestral desde el cuarto mes según el CPI-U, con tope de 1,5%.",
+        "cita_textual": "A partir del cuarto mes de vigencia, el precio por suscriptor se ajustará con frecuencia trimestral (cada 3 meses) según la variación acumulada del Consumer Price Index (CPI-U) publicado por el U.S. Bureau of Labor Statistics (CPI). Cada ajuste tendrá un tope máximo del 1.5% respecto del precio vigente.",
+        "fuente": "CN-2026-008 Anexo I",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": true,
+          "indice": "CPI",
+          "frecuencia_meses": 3,
+          "tope_pct": 1.5,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-008",
+        "proveedor": "Kairos Play",
+        "afirmacion": "Precio base de Kairos Play: USD 1,05 por suscriptor activo por mes, con mínimo de 45.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Kairos Play USD 1.05 por suscriptor activo por mes, con un mínimo garantizado de 45.000 suscriptores mensuales.",
+        "fuente": "CN-2026-008 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 1.05,
+          "moneda": "USD",
+          "minimo_suscriptores": 45000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-005",
+        "proveedor": "Mirador TV",
+        "afirmacion": "El precio de Mirador TV es fijo y no está sujeto a ajuste por inflación.",
+        "cita_textual": "acuerdan expresamente que el precio pactado en la cláusula 4 es FIJO y NO estará sujeto a ajuste por inflación, ni por el IPC ni por ningún otro índice, durante toda la vigencia del contrato.",
+        "fuente": "CN-2026-005 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": false,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-005",
+        "proveedor": "Mirador TV",
+        "afirmacion": "Precio base de Mirador TV: ARS 1100 por suscriptor activo por mes, con mínimo de 60.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Mirador TV ARS 1100.00 por suscriptor activo por mes, con un mínimo garantizado de 60.000 suscriptores mensuales.",
+        "fuente": "CN-2026-005 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 1100.0,
+          "moneda": "ARS",
+          "minimo_suscriptores": 60000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-010",
+        "proveedor": "Brisa TV",
+        "afirmacion": "El precio de Brisa TV se mantiene sin variaciones y no tiene mecanismo de actualización.",
+        "cita_textual": "El precio por suscriptor se mantendrá sin variaciones durante la vigencia del contrato. No se prevé mecanismo de actualización.",
+        "fuente": "CN-2026-010 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": false,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-010",
+        "proveedor": "Brisa TV",
+        "afirmacion": "Precio base de Brisa TV: USD 0,80 por suscriptor activo por mes, con mínimo de 25.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Brisa TV USD 0.80 por suscriptor activo por mes, con un mínimo garantizado de 25.000 suscriptores mensuales.",
+        "fuente": "CN-2026-010 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 0.8,
+          "moneda": "USD",
+          "minimo_suscriptores": 25000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-004",
+        "proveedor": "OndaPlay",
+        "afirmacion": "El precio de OndaPlay se mantiene sin variaciones y no tiene mecanismo de actualización.",
+        "cita_textual": "El precio por suscriptor se mantendrá sin variaciones durante la vigencia del contrato. No se prevé mecanismo de actualización.",
+        "fuente": "CN-2026-004 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": false,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-004",
+        "proveedor": "OndaPlay",
+        "afirmacion": "Precio base de OndaPlay: USD 0,95 por suscriptor activo por mes, con mínimo de 40.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a OndaPlay USD 0.95 por suscriptor activo por mes, con un mínimo garantizado de 40.000 suscriptores mensuales.",
+        "fuente": "CN-2026-004 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 0.95,
+          "moneda": "USD",
+          "minimo_suscriptores": 40000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-007",
+        "proveedor": "Lumen+",
+        "afirmacion": "El precio de Lumen+ se mantiene sin variaciones y no tiene mecanismo de actualización.",
+        "cita_textual": "El precio por suscriptor se mantendrá sin variaciones durante la vigencia del contrato. No se prevé mecanismo de actualización.",
+        "fuente": "CN-2026-007 §5",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": false,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": "CN-2026-007",
+        "proveedor": "Lumen+",
+        "afirmacion": "Precio base de Lumen+: ARS 690 por suscriptor activo por mes, con mínimo de 150.000 suscriptores.",
+        "cita_textual": "ConectaNet S.A. abonará a Lumen+ ARS 690.00 por suscriptor activo por mes, con un mínimo garantizado de 150.000 suscriptores mensuales.",
+        "fuente": "CN-2026-007 §4",
+        "confianza": 1.0,
+        "datos": {
+          "precio_por_suscriptor": 690.0,
+          "moneda": "ARS",
+          "minimo_suscriptores": 150000,
+          "tiene_ajuste": null,
+          "indice": null,
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": null,
+          "periodo": null
+        }
+      },
+      {
+        "contrato_id": null,
+        "proveedor": null,
+        "afirmacion": "Inflación mensual IPC: 2.2% (período octubre de 2026, modo tavily).",
+        "cita_textual": "ir y calzado 2,2 Transporte 2,1 2,2 Bebidas alcohólicas y tabaco 0,8 El nivel general del Índice de precios al consumidor registró un alza mensual de 2,2% en octubre de 2026, y acumuló en el año una varia",
+        "fuente": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+        "confianza": 0.8,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": null,
+          "indice": "IPC",
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": 2.2,
+          "periodo": "octubre de 2026"
+        }
+      },
+      {
+        "contrato_id": null,
+        "proveedor": null,
+        "afirmacion": "Inflación mensual CPI: 0.4% (período October 2026, modo tavily).",
+        "cita_textual": "umers (CPI-U) increased by 0.4% on a seasonally adjusted basis in October 2026. \\ Key October 2026 Details (U.S.) All Items Monthly Change: Increased 0.4% (following a 0.6% increase in September). Core CP",
+        "fuente": "https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89",
+        "confianza": 0.8,
+        "datos": {
+          "precio_por_suscriptor": null,
+          "moneda": null,
+          "minimo_suscriptores": null,
+          "tiene_ajuste": null,
+          "indice": "CPI",
+          "frecuencia_meses": null,
+          "tope_pct": null,
+          "inflacion_mensual_pct": 0.4,
+          "periodo": "October 2026"
+        }
+      }
+    ],
+    "analysis_results": [
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 728726.86,
+        "unidad": "USD",
+        "formula": "Precio 1.20 USD x 50.000 suscriptores x 12 meses, con ajuste CPI semestral (inflación 0.4% mensual), tope 3.0%; ajuste de 2.4241% en mes 7",
+        "inputs": [
+          "CN-2026-001 §4",
+          "CN-2026-001 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%",
+          "Precio base en los primeros 6 meses"
+        ],
+        "contrato_id": "CN-2026-001",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 8726.86,
+        "unidad": "USD",
+        "formula": "Costo con ajuste menos costo sin ajuste (720.000 USD)",
+        "inputs": [
+          "CN-2026-001 §4",
+          "CN-2026-001 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-001",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 1.21,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-001 §4",
+          "CN-2026-001 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-001",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 5.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-001 §5",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-001",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 1008509609.3,
+        "unidad": "ARS",
+        "formula": "Precio 950 ARS x 80.000 suscriptores x 12 meses, con ajuste IPC trimestral (inflación 2.2% mensual) sin tope; ajustes de 6.7463% en meses 4, 7 y 10",
+        "inputs": [
+          "CN-2026-002 §4",
+          "CN-2026-002 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Precio base en los primeros 3 meses"
+        ],
+        "contrato_id": "CN-2026-002",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 96509609.3,
+        "unidad": "ARS",
+        "formula": "Costo con ajuste menos costo sin ajuste (912.000.000 ARS)",
+        "inputs": [
+          "CN-2026-002 §4",
+          "CN-2026-002 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%"
+        ],
+        "contrato_id": "CN-2026-002",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 10.58,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-002 §4",
+          "CN-2026-002 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%"
+        ],
+        "contrato_id": "CN-2026-002",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 2.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-002 §5",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-002",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 1255371598.55,
+        "unidad": "ARS",
+        "formula": "Precio 780 ARS x 120.000 suscriptores x 12 meses, con ajuste IPC mensual (inflación 2.2%) y tope 2.0% por ajuste; tope aplicado en meses 2 a 12",
+        "inputs": [
+          "CN-2026-003 §4",
+          "CN-2026-003 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 2.0% aplicado en cada ajuste"
+        ],
+        "contrato_id": "CN-2026-003",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 132171598.55,
+        "unidad": "ARS",
+        "formula": "Costo con ajuste menos costo sin ajuste (1.123.200.000 ARS)",
+        "inputs": [
+          "CN-2026-003 §4",
+          "CN-2026-003 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 2.0% aplicado en cada ajuste"
+        ],
+        "contrato_id": "CN-2026-003",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 11.77,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-003 §4",
+          "CN-2026-003 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 2.0% aplicado en cada ajuste"
+        ],
+        "contrato_id": "CN-2026-003",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 1.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-003 §5",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-003",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 540000.0,
+        "unidad": "USD",
+        "formula": "Precio 1.50 USD x 30.000 suscriptores x 12 meses, con ajuste CPI anual (inflación 0.4%) y tope 4.0%; no se aplicó ningún ajuste dentro de los 12 meses",
+        "inputs": [
+          "CN-2026-006 §4",
+          "CN-2026-006 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-006",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 0.0,
+        "unidad": "USD",
+        "formula": "Costo con ajuste menos costo sin ajuste (540.000 USD)",
+        "inputs": [
+          "CN-2026-006 §4",
+          "CN-2026-006 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-006",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 0.0,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-006 §4",
+          "CN-2026-006 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-006",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 6.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-006 §5",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-006",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 577329.43,
+        "unidad": "USD",
+        "formula": "Precio 1.05 USD x 45.000 suscriptores x 12 meses, con ajuste CPI trimestral desde mes 4 según Anexo I (inflación 0.4%) y tope 1.5%; ajustes de 1.2048% en meses 4, 7 y 10",
+        "inputs": [
+          "CN-2026-008 §4",
+          "CN-2026-008 §5",
+          "CN-2026-008 Anexo I",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%",
+          "Mecanismo tomado del Anexo I"
+        ],
+        "contrato_id": "CN-2026-008",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 10329.43,
+        "unidad": "USD",
+        "formula": "Costo con ajuste menos costo sin ajuste (567.000 USD)",
+        "inputs": [
+          "CN-2026-008 §4",
+          "CN-2026-008 §5",
+          "CN-2026-008 Anexo I",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-008",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 1.82,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-008 §4",
+          "CN-2026-008 §5",
+          "CN-2026-008 Anexo I",
+          "CPI 0.4% oct 2026 (fuente secundaria)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 0.4%"
+        ],
+        "contrato_id": "CN-2026-008",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 4.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-008 §5",
+          "CN-2026-008 Anexo I",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-008",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_12m_con_ajuste",
+        "valor": 1102500000.0,
+        "unidad": "ARS",
+        "formula": "Precio 1250 ARS x 70.000 suscriptores x 12 meses, con ajuste IPC semestral (inflación 2.2%) y tope 10.0%; tope aplicado en mes 7",
+        "inputs": [
+          "CN-2026-009 §4",
+          "CN-2026-009 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 10.0% aplicado en el ajuste"
+        ],
+        "contrato_id": "CN-2026-009",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "costo_adicional_12m",
+        "valor": 52500000.0,
+        "unidad": "ARS",
+        "formula": "Costo con ajuste menos costo sin ajuste (1.050.000.000 ARS)",
+        "inputs": [
+          "CN-2026-009 §4",
+          "CN-2026-009 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 10.0% aplicado en el ajuste"
+        ],
+        "contrato_id": "CN-2026-009",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "incremento_pct",
+        "valor": 5.0,
+        "unidad": "%",
+        "formula": "Costo adicional sobre costo base sin ajuste",
+        "inputs": [
+          "CN-2026-009 §4",
+          "CN-2026-009 §5",
+          "IPC 2.2% oct 2026 (INDEC)"
+        ],
+        "supuestos": [
+          "Suscriptores igual al mínimo garantizado",
+          "Inflación mensual constante de 2.2%",
+          "Tope de 10.0% aplicado en el ajuste"
+        ],
+        "contrato_id": "CN-2026-009",
+        "aplica_ajuste": true
+      },
+      {
+        "metrica": "posicion_renegociacion",
+        "valor": 3.0,
+        "unidad": "posición",
+        "formula": "Ranking por incremento % del costo por ajuste",
+        "inputs": [
+          "CN-2026-009 §5",
+          "comparar_contratos"
+        ],
+        "supuestos": [
+          "Criterio: mayor incremento % primero, luego sin tope, luego diferencia absoluta"
+        ],
+        "contrato_id": "CN-2026-009",
+        "aplica_ajuste": true
+      }
+    ],
+    "contributions": [
+      {
+        "agent": "supervisor",
+        "step": 1,
+        "summary": "-> investigador: Es el primer paso y no hay hallazgos ni dato de inflación; hay que investigar antes de calcular costos a 12 meses y priorizar la renegociación.",
+        "data": {
+          "next_agent": "investigador",
+          "instruccion": "Buscá en TODOS los contratos de ConectaNet las cláusulas de ajuste por inflación/indexación y citá el texto textual de cada una, indicando contrato, proveedor, moneda, índice (IPC o CPI), frecuencia de ajuste, tope/piso y monto base si figuran. Indicá también qué contratos NO tienen ajuste. Además, obtené el dato de inflación vigente (IPC para ARS y CPI para USD) con su fecha.",
+          "propuesta_llm": {
+            "next_agent": "investigador",
+            "instruction": "Buscá en TODOS los contratos de ConectaNet las cláusulas de ajuste por inflación/indexación y citá el texto textual de cada una, indicando contrato, proveedor, moneda, índice (IPC o CPI), frecuencia de ajuste, tope/piso y monto base si figuran. Indicá también qué contratos NO tienen ajuste. Además, obtené el dato de inflación vigente (IPC para ARS y CPI para USD) con su fecha.",
+            "reasoning": "Es el primer paso y no hay hallazgos ni dato de inflación; hay que investigar antes de calcular costos a 12 meses y priorizar la renegociación."
+          },
+          "guardrails": []
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:14:26+00:00"
+      },
+      {
+        "agent": "investigador",
+        "step": 1,
+        "summary": "23 hallazgos verificados (CN-2026-001, CN-2026-002, CN-2026-003, CN-2026-004, CN-2026-005, CN-2026-006, CN-2026-007, CN-2026-008, CN-2026-009, CN-2026-010). Se encontraron cláusulas de ajuste en 6 contratos (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I). Los contratos CN-2026-004, 005, 007 y 010 no tienen ajuste. Se incluyen también los montos base de precio (§4) de los 10 contratos.",
+        "data": {
+          "herramientas": [
+            {
+              "nombre": "buscar_clausulas",
+              "args": {
+                "consulta": "ajuste de precio por inflación, indexación, IPC o CPI",
+                "k": 10
+              },
+              "ok": true
+            },
+            {
+              "nombre": "buscar_indice_inflacion",
+              "args": {
+                "indice": "IPC"
+              },
+              "ok": true
+            },
+            {
+              "nombre": "buscar_indice_inflacion",
+              "args": {
+                "indice": "CPI"
+              },
+              "ok": true
+            },
+            {
+              "nombre": "buscar_clausulas",
+              "args": {
+                "consulta": "precio por suscriptor ajuste actualización mecanismo",
+                "k": 10,
+                "proveedor": "Lumen+"
+              },
+              "ok": true
+            },
+            {
+              "nombre": "obtener_contrato",
+              "args": {
+                "contrato_id": "CN-2026-008"
+              },
+              "ok": true
+            },
+            {
+              "nombre": "buscar_clausulas",
+              "args": {
+                "consulta": "precio por suscriptor activo por mes con mínimo garantizado de suscriptores",
+                "k": 10
+              },
+              "ok": true
+            }
+          ],
+          "contratos": [
+            "CN-2026-001",
+            "CN-2026-002",
+            "CN-2026-003",
+            "CN-2026-004",
+            "CN-2026-005",
+            "CN-2026-006",
+            "CN-2026-007",
+            "CN-2026-008",
+            "CN-2026-009",
+            "CN-2026-010"
+          ],
+          "descartados": [],
+          "sin_resultados": false,
+          "pasos_react": 4,
+          "limite_alcanzado": false,
+          "demo_busqueda_incompleta": false,
+          "error_extraccion": null,
+          "proveedores_validos": null
+        },
+        "sources": [
+          "CN-2026-001 §4",
+          "CN-2026-001 §5",
+          "CN-2026-002 §4",
+          "CN-2026-002 §5",
+          "CN-2026-003 §4",
+          "CN-2026-003 §5",
+          "CN-2026-004 §4",
+          "CN-2026-004 §5",
+          "CN-2026-005 §4",
+          "CN-2026-005 §5",
+          "CN-2026-006 §4",
+          "CN-2026-006 §5",
+          "CN-2026-007 §4",
+          "CN-2026-007 §5",
+          "CN-2026-008 Anexo I",
+          "CN-2026-008 §4",
+          "CN-2026-008 §5",
+          "CN-2026-009 §4",
+          "CN-2026-009 §5",
+          "CN-2026-010 §4",
+          "CN-2026-010 §5",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+          "https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89"
+        ],
+        "timestamp": "2026-12-18T14:15:22+00:00"
+      },
+      {
+        "agent": "supervisor",
+        "step": 2,
+        "summary": "-> analista: Hay hallazgos con cita de los 10 contratos y dato de inflación con fecha para IPC y CPI, así que la investigación alcanza. Falta calcular el costo a 12 meses y el ranking de renegociación, que es trabajo del analista.",
+        "data": {
+          "next_agent": "analista",
+          "instruccion": "Para cada uno de los 6 contratos con ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 con su Anexo I), primero verificá la completitud de datos con validar_datos_contrato. Luego calculá el costo proyectado a 12 meses con el ajuste según la cláusula de cada contrato (índice, frecuencia, topes), usando la inflación de SU índice tomada de los hallazgos. Declarí los supuestos, calculá el incremento absoluto y porcentual frente al monto base, y armá un ranking de los contratos por impacto para recomendar cuál conviene renegociar primero. Si falta algún dato, reportalo como faltante en lugar de inventarlo.",
+          "propuesta_llm": {
+            "next_agent": "analista",
+            "instruction": "Para cada uno de los 6 contratos con ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 con su Anexo I), primero verificá la completitud de datos con validar_datos_contrato. Luego calculá el costo proyectado a 12 meses con el ajuste según la cláusula de cada contrato (índice, frecuencia, topes), usando la inflación de SU índice tomada de los hallazgos. Declarí los supuestos, calculá el incremento absoluto y porcentual frente al monto base, y armá un ranking de los contratos por impacto para recomendar cuál conviene renegociar primero. Si falta algún dato, reportalo como faltante en lugar de inventarlo.",
+            "reasoning": "Hay hallazgos con cita de los 10 contratos y dato de inflación con fecha para IPC y CPI, así que la investigación alcanza. Falta calcular el costo a 12 meses y el ranking de renegociación, que es trabajo del analista."
+          },
+          "guardrails": []
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:15:26+00:00"
+      },
+      {
+        "agent": "analista",
+        "step": 2,
+        "summary": "24 resultados calculados (CN-2026-001, CN-2026-002, CN-2026-003, CN-2026-006, CN-2026-008, CN-2026-009). Seis contratos tienen ajuste por inflación. Ranking para renegociar por impacto en 12 meses: 1) CN-2026-003 PantallaSur +11.77% (sin tope efectivo, tope 2.0% por ajuste mensual), 2) CN-2026-002 CineNova +10.58% (IPC sin tope), 3) CN-2026-009 Atlas Streaming +5.0% (tope 10%), 4) CN-2026-008 Kairos Play +1.82% (CPI, tope 1.5%), 5) CN-2026-001 StreamVista +1.21% (CPI, tope 3.0%), 6) CN-2026-006 Faro Media 0% dentro de 12 meses. Los montos están en la moneda original de cada contrato (USD o ARS) y no se convirtieron. Inflación usada: IPC 2.2% mensual (INDEC, oct 2026) para contratos IPC y CPI 0.4% mensual (fuente secundaria) para contratos CPI. Los 6 contratos tienen datos completos según validar_datos_contrato; no hay datos faltantes.",
+        "data": {
+          "herramientas": [
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-001",
+                "proveedor": "StreamVista",
+                "precio_por_suscriptor": 1.2,
+                "moneda": "USD",
+                "minimo_suscriptores": 50000,
+                "tiene_ajuste": true,
+                "indice": "CPI",
+                "frecuencia_meses": 6,
+                "tope_pct": 3.0
+              },
+              "ok": true
+            },
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-002",
+                "proveedor": "CineNova",
+                "precio_por_suscriptor": 950,
+                "moneda": "ARS",
+                "minimo_suscriptores": 80000,
+                "tiene_ajuste": true,
+                "indice": "IPC",
+                "frecuencia_meses": 3
+              },
+              "ok": true
+            },
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-003",
+                "proveedor": "PantallaSur",
+                "precio_por_suscriptor": 780,
+                "moneda": "ARS",
+                "minimo_suscriptores": 120000,
+                "tiene_ajuste": true,
+                "indice": "IPC",
+                "frecuencia_meses": 1,
+                "tope_pct": 2.0
+              },
+              "ok": true
+            },
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-006",
+                "proveedor": "Faro Media",
+                "precio_por_suscriptor": 1.5,
+                "moneda": "USD",
+                "minimo_suscriptores": 30000,
+                "tiene_ajuste": true,
+                "indice": "CPI",
+                "frecuencia_meses": 12,
+                "tope_pct": 4.0
+              },
+              "ok": true
+            },
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-008",
+                "proveedor": "Kairos Play",
+                "precio_por_suscriptor": 1.05,
+                "moneda": "USD",
+                "minimo_suscriptores": 45000,
+                "tiene_ajuste": true,
+                "indice": "CPI",
+                "frecuencia_meses": 3,
+                "tope_pct": 1.5
+              },
+              "ok": true
+            },
+            {
+              "nombre": "validar_datos_contrato",
+              "args": {
+                "contrato_id": "CN-2026-009",
+                "proveedor": "Atlas Streaming",
+                "precio_por_suscriptor": 1250,
+                "moneda": "ARS",
+                "minimo_suscriptores": 70000,
+                "tiene_ajuste": true,
+                "indice": "IPC",
+                "frecuencia_meses": 6,
+                "tope_pct": 10.0
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 1.2,
+                "suscriptores": 50000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 0.4,
+                  "frecuencia_meses": 6,
+                  "tope_pct": 3.0
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 950,
+                "suscriptores": 80000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 2.2,
+                  "frecuencia_meses": 3,
+                  "tope_pct": null
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 780,
+                "suscriptores": 120000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 2.2,
+                  "frecuencia_meses": 1,
+                  "tope_pct": 2.0
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 1.5,
+                "suscriptores": 30000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 0.4,
+                  "frecuencia_meses": 12,
+                  "tope_pct": 4.0
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 1.05,
+                "suscriptores": 45000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 0.4,
+                  "frecuencia_meses": 3,
+                  "tope_pct": 1.5
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "proyectar_costo",
+              "args": {
+                "precio": 1250,
+                "suscriptores": 70000,
+                "meses": 12,
+                "ajuste": {
+                  "inflacion_mensual": 2.2,
+                  "frecuencia_meses": 6,
+                  "tope_pct": 10.0
+                }
+              },
+              "ok": true
+            },
+            {
+              "nombre": "comparar_contratos",
+              "args": {
+                "resultados": [
+                  {
+                    "contrato_id": "CN-2026-001",
+                    "proveedor": "StreamVista",
+                    "moneda": "USD",
+                    "costo_sin_ajuste": 720000.0,
+                    "costo_proyectado": 728726.86,
+                    "tiene_tope": true
+                  },
+                  {
+                    "contrato_id": "CN-2026-002",
+                    "proveedor": "CineNova",
+                    "moneda": "ARS",
+                    "costo_sin_ajuste": 912000000.0,
+                    "costo_proyectado": 1008509609.3,
+                    "tiene_tope": false
+                  },
+                  {
+                    "contrato_id": "CN-2026-003",
+                    "proveedor": "PantallaSur",
+                    "moneda": "ARS",
+                    "costo_sin_ajuste": 1123200000.0,
+                    "costo_proyectado": 1255371598.55,
+                    "tiene_tope": true
+                  },
+                  {
+                    "contrato_id": "CN-2026-006",
+                    "proveedor": "Faro Media",
+                    "moneda": "USD",
+                    "costo_sin_ajuste": 540000.0,
+                    "costo_proyectado": 540000.0,
+                    "tiene_tope": true
+                  },
+                  {
+                    "contrato_id": "CN-2026-008",
+                    "proveedor": "Kairos Play",
+                    "moneda": "USD",
+                    "costo_sin_ajuste": 567000.0,
+                    "costo_proyectado": 577329.43,
+                    "tiene_tope": true
+                  },
+                  {
+                    "contrato_id": "CN-2026-009",
+                    "proveedor": "Atlas Streaming",
+                    "moneda": "ARS",
+                    "costo_sin_ajuste": 1050000000.0,
+                    "costo_proyectado": 1102500000.0,
+                    "tiene_tope": true
+                  }
+                ]
+              },
+              "ok": true
+            }
+          ],
+          "datos_faltantes": [],
+          "inflacion_incoherente": [],
+          "descartados": [],
+          "pasos_react": 4,
+          "limite_alcanzado": false,
+          "error_extraccion": null
+        },
+        "sources": [
+          "CN-2026-001 §4",
+          "CN-2026-001 §5",
+          "CN-2026-002 §4",
+          "CN-2026-002 §5",
+          "CN-2026-003 §4",
+          "CN-2026-003 §5",
+          "CN-2026-006 §4",
+          "CN-2026-006 §5",
+          "CN-2026-008 Anexo I",
+          "CN-2026-008 §4",
+          "CN-2026-008 §5",
+          "CN-2026-009 §4",
+          "CN-2026-009 §5",
+          "CPI 0.4% oct 2026 (fuente secundaria)",
+          "IPC 2.2% oct 2026 (INDEC)",
+          "comparar_contratos"
+        ],
+        "timestamp": "2026-12-18T14:16:31+00:00"
+      },
+      {
+        "agent": "supervisor",
+        "step": 3,
+        "summary": "-> sintetizador: Hay hallazgos con cita de todos los contratos relevantes, el analista calculó los 6 contratos con ajuste y no quedan datos faltantes, así que corresponde redactar la respuesta final antes de validarla.",
+        "data": {
+          "next_agent": "sintetizador",
+          "instruccion": "Redactá la respuesta final con las tres partes de la pregunta. (1) Indicá qué contratos tienen ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I) y cuáles no (004, 005, 007 y 010). (2) Para cada contrato con ajuste, informá el costo/impacto proyectado a 12 meses con los resultados del analista, en la moneda original de cada contrato sin convertir. Declará los supuestos: IPC 2.2% mensual (INDEC, oct 2026) para contratos en ARS y CPI 0.4% mensual (fuente secundaria) para contratos en USD, y los topes aplicables. (3) Presentá el ranking de renegociación: 1) CN-2026-003, 2) CN-2026-002, 3) CN-2026-009, 4) CN-2026-008, 5) CN-2026-001, 6) CN-2026-006, y recomendá cuál renegociar primero con su justificación. Citá las fuentes por contrato y sección (ej. CN-2026-003 §5) y las fuentes de inflación. No agregues números que no estén en los resultados del analista.",
+          "propuesta_llm": {
+            "next_agent": "sintetizador",
+            "instruction": "Redactá la respuesta final con las tres partes de la pregunta. (1) Indicá qué contratos tienen ajuste por inflación (CN-2026-001, 002, 003, 006, 008 y 009; el 008 remite al Anexo I) y cuáles no (004, 005, 007 y 010). (2) Para cada contrato con ajuste, informá el costo/impacto proyectado a 12 meses con los resultados del analista, en la moneda original de cada contrato sin convertir. Declará los supuestos: IPC 2.2% mensual (INDEC, oct 2026) para contratos en ARS y CPI 0.4% mensual (fuente secundaria) para contratos en USD, y los topes aplicables. (3) Presentá el ranking de renegociación: 1) CN-2026-003, 2) CN-2026-002, 3) CN-2026-009, 4) CN-2026-008, 5) CN-2026-001, 6) CN-2026-006, y recomendá cuál renegociar primero con su justificación. Citá las fuentes por contrato y sección (ej. CN-2026-003 §5) y las fuentes de inflación. No agregues números que no estén en los resultados del analista.",
+            "reasoning": "Hay hallazgos con cita de todos los contratos relevantes, el analista calculó los 6 contratos con ajuste y no quedan datos faltantes, así que corresponde redactar la respuesta final antes de validarla."
+          },
+          "guardrails": []
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:16:35+00:00"
+      },
+      {
+        "agent": "sintetizador",
+        "step": 3,
+        "summary": "Respuesta redactada (3628 caracteres, 34 citas)",
+        "data": {
+          "citas": [
+            "CN-2026-001 §4, §5",
+            "CN-2026-001 §4; CN-2026-002 §4; CN-2026-003 §4; CN-2026-006 §4; CN-2026-008 §4; CN-2026-009 §4",
+            "CN-2026-001 §5",
+            "CN-2026-002 §4, §5",
+            "CN-2026-002 §5",
+            "CN-2026-003 §4, §5",
+            "CN-2026-003 §5",
+            "CN-2026-004 §5",
+            "CN-2026-005 §5",
+            "CN-2026-006 §4, §5",
+            "CN-2026-006 §5",
+            "CN-2026-007 §5",
+            "CN-2026-008 Anexo I",
+            "CN-2026-008 §4, §5, Anexo I",
+            "CN-2026-008 §5, Anexo I",
+            "CN-2026-009 §4, §5",
+            "CN-2026-009 §5",
+            "CN-2026-010 §5",
+            "fuente: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf, octubre de 2026",
+            "fuente: https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89, October 2026"
+          ],
+          "demo_citas_omitidas": false
+        },
+        "sources": [
+          "CN-2026-001 §4, §5",
+          "CN-2026-001 §4; CN-2026-002 §4; CN-2026-003 §4; CN-2026-006 §4; CN-2026-008 §4; CN-2026-009 §4",
+          "CN-2026-001 §5",
+          "CN-2026-002 §4, §5",
+          "CN-2026-002 §5",
+          "CN-2026-003 §4, §5",
+          "CN-2026-003 §5",
+          "CN-2026-004 §5",
+          "CN-2026-005 §5",
+          "CN-2026-006 §4, §5",
+          "CN-2026-006 §5",
+          "CN-2026-007 §5",
+          "CN-2026-008 Anexo I",
+          "CN-2026-008 §4, §5, Anexo I",
+          "CN-2026-008 §5, Anexo I",
+          "CN-2026-009 §4, §5",
+          "CN-2026-009 §5",
+          "CN-2026-010 §5",
+          "fuente: https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf, octubre de 2026",
+          "fuente: https://www.linkedin.com/posts/fernando-chepote-21089b41_according-to-the-us-bureau-of-labor-statistics-activity-7525977272126717953--D89, October 2026"
+        ],
+        "timestamp": "2026-12-18T14:16:53+00:00"
+      },
+      {
+        "agent": "supervisor",
+        "step": 4,
+        "summary": "-> validador: Hay una respuesta nueva sin validar: siempre se valida antes de terminar.",
+        "data": {
+          "next_agent": "validador",
+          "instruccion": "Validá la respuesta actual.",
+          "propuesta_llm": null,
+          "guardrails": [
+            "decisión determinista (validar_antes_de_terminar)"
+          ]
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:16:53+00:00"
+      },
+      {
+        "agent": "validador",
+        "step": 4,
+        "summary": "APROBADA | juez: {'completitud': 5, 'grounding': 5, 'coherencia': 5, 'claridad': 5}",
+        "data": {
+          "reglas_deterministas": [],
+          "juez": {
+            "completitud": 5,
+            "grounding": 5,
+            "coherencia": 5,
+            "claridad": 5,
+            "issues": [],
+            "agent_to_refine": "ninguno",
+            "feedback": ""
+          },
+          "umbrales": {
+            "completitud": 3,
+            "grounding": 4,
+            "coherencia": 3,
+            "claridad": 3
+          }
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:17:03+00:00"
+      },
+      {
+        "agent": "supervisor",
+        "step": 5,
+        "summary": "-> FINALIZAR: La validación aprobó la respuesta actual.",
+        "data": {
+          "next_agent": "FINALIZAR",
+          "instruccion": "",
+          "propuesta_llm": null,
+          "guardrails": [
+            "decisión determinista (validacion_aprobada)"
+          ]
+        },
+        "sources": [],
+        "timestamp": "2026-12-18T14:17:03+00:00"
+      }
+    ]
+  }
+}
